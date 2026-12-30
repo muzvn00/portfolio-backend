@@ -26,10 +26,10 @@ app.use(
 const withDatabase = (req, res, next) =>
   connect().then(
     () => next(),
-    () => res.status(503).json({ message: "Contact delivery is unavailable." })
+    () => res.status(503).json({ message: "The database is unavailable." })
   );
 
-app.use("/api/v1/contact", checkApiKey, withDatabase);
+app.use(["/api/v1/contact", "/api/v1/content"], checkApiKey, withDatabase);
 app.use("/api/v1", checkApiKey, routes);
 
 module.exports = app;
