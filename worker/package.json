@@ -1,0 +1,19 @@
+{
+  "name": "portfolio-worker",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=22.24"
+  },
+  "scripts": {
+    "dev": "wrangler dev",
+    "test": "node --test"
+  },
+  "dependencies": {
+    "joi": "^17.13.3",
+    "mongodb": "^7.0.0"
+  },
+  "devDependencies": {
+    "wrangler": "^4.177.0"
+  }
+}
