@@ -32,7 +32,7 @@ async function visit(about, origin = site) {
     }
     throw new Error("Never heard it. Heard: " + JSON.stringify(heard));
   };
-  if (about) say({ place: "gate", at: [0, 0], look: { hat: "fez" }, ...about });
+  if (about) say({ place: "gate", look: { hat: "fez" }, ...about });
   return { socket, heard, closed, say, hear, you: about && (await hear((m) => m.you)) };
 }
 
@@ -40,7 +40,7 @@ test("visitors hear who is there, who comes and who leaves", async () => {
   const one = await visit({ name: "Vega 12" });
   assert.deepEqual([one.you.name, one.you.others], ["Vega 12", []]);
   const two = await visit({ name: "Altair 27", place: "anas" });
-  assert.deepEqual(two.you.others, [{ id: one.you.you, name: "Vega 12", look: { hat: "fez" }, place: "gate", at: [0, 0] }]);
+  assert.deepEqual(two.you.others, [{ id: one.you.you, name: "Vega 12", look: { hat: "fez" }, place: "gate" }]);
   assert.equal((await one.hear((m) => m.visitor)).visitor.place, "anas");
   two.socket.close();
   assert.equal((await one.hear((m) => m.gone)).gone, two.you.you);

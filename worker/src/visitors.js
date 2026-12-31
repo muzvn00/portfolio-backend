@@ -5,12 +5,12 @@ import { asName } from "./names.js";
 // WebSocket, and what it said about itself goes when it goes.
 //
 // A visitor sends
-//   {name, look, place, at}   once, and again when one of them changes
-//   [x, z, facing, speed]     while moving and not alone in a place
+//   {name, look, place}       once, and again when one of them changes
+//   [numbers]                 where it is, while moving and not alone in a place
 // and hears
 //   {you, name, others}       after the first message, and {you, name} after a change
 //   {visitor}                 somebody came, changed or went somewhere else
-//   [id, x, z, facing, speed] somebody in the same place moved
+//   [id, numbers]             somebody in the same place moved
 //   {gone}                    somebody left
 
 const most = 60;
@@ -64,7 +64,6 @@ export class Visitors extends DurableObject {
       name: asName(said.name) || me?.name || `Guest ${10 + Math.floor(Math.random() * 90)}`,
       look: asLook(said.look),
       place: asPlace(said.place),
-      at: asAt(said.at),
     };
     socket.serializeAttachment(visitor);
     const you = { you: visitor.id, name: visitor.name };
