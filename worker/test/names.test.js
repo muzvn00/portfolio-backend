@@ -3,7 +3,7 @@ import { test } from "node:test";
 import { asName } from "../src/names.js";
 
 test("ordinary names stay as they are", () => {
-  for (const name of ["Altair 27", "Anas B", "Dickens", "Cassandra", "O'Neil", "Constance", "يوسف", "فاطمة الزهراء", "Zoë", "李雷"])
+  for (const name of ["Altair 27", "Vega 45", "Rigel 55", "Anas B", "Dickens", "Cassandra", "O'Neil", "Constance", "يوسف", "فاطمة الزهراء", "Zoë", "李雷"])
     assert.equal(asName(name), name);
 });
 test("a name is short, on one line and never a link", () => {

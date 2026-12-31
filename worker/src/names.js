@@ -1,5 +1,5 @@
 // A name is seen by everybody on the site, so not everything can be one.
-// No list is complete: visitors can also hide each other.
+// No list is complete: a visitor can also choose to see nobody.
 const longest = 16;
 
 /** How a name sounds, whatever is done to its letters. */
@@ -52,6 +52,8 @@ export function asName(wish) {
   if (taken.has(whole)) return "";
   // Also as it was typed: a $ is gone from the name, but it was meant as an s.
   if (anywhere.some((word) => whole.includes(word) || tight(wish.slice(0, 200)).includes(word))) return "";
-  if (alone.has(whole) || name.split(/[ '_-]/).some((word) => alone.has(tight(word)))) return "";
+  // A plain number is only a number, even if 45 could be read as letters.
+  const bad = (word) => /\p{L}/u.test(word) && alone.has(tight(word));
+  if (bad(name) || name.split(/[ '_-]/).some(bad)) return "";
   return name;
 }
