@@ -1,0 +1,24 @@
+# The backend on this computer, with a database of its own: docker compose up
+services:
+  database:
+    image: mongo:7
+  worker:
+    image: node:24.22.3-bookworm
+    working_dir: /app/worker
+    command: sh -c "npm ci && npx wrangler dev --ip 0.0.0.0 --var DB_URL:mongodb://database:27017/portfolio --var API_KEY:local-test --var 'SITES:http://localhost:3001 http://localhost:3000 http://127.0.0.1:3001'"
+    environment:
+      WRANGLER_SEND_METRICS: "false"
+      CI: "true"
+    ports: ["127.0.0.1:8080:8787"]
+    depends_on: [database]
+    # Only what it needs, so it can never read the real .env.
+    volumes:
+      - ./package.json:/app/worker/package.json:ro
+      - ./package-lock.json:/app/worker/package-lock.json:ro
+      - ./wrangler.jsonc:/app/worker/wrangler.jsonc:ro
+      - ./src:/app/worker/src:ro
+      - ./test:/app/worker/test:ro
+      - ../resources:/app/resources:ro
+      - modules:/app/worker/node_modules
+volumes:
+  modules:

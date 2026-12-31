@@ -1,0 +1,25 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "portfolio-backend",
+  "main": "src/index.js",
+  "compatibility_date": "2026-12-01",
+  "observability": { "enabled": true },
+  // The CV. The Worker goes first, so it still needs the key.
+  "assets": {
+    "directory": "../resources",
+    "binding": "FILES",
+    "run_worker_first": true
+  },
+  "durable_objects": {
+    "bindings": [
+      { "name": "DATABASE", "class_name": "Database" },
+      { "name": "VISITORS", "class_name": "Visitors" }
+    ]
+  },
+  // The free plan only has objects of this kind.
+  "migrations": [
+    { "tag": "v1", "new_sqlite_classes": ["Database", "Visitors"] }
+  ],
+  // Who may open the visitors' room. DB_URL and API_KEY are secrets.
+  "vars": { "SITES": "https://www.anasmasti.com" }
+}
